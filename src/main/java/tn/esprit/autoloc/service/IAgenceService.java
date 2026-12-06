@@ -1,7 +1,6 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Agence;
-import tn.esprit.autoloc.domain.Client;
 
 import java.util.List;
 
@@ -11,6 +10,9 @@ public interface IAgenceService {
     List<Agence> afficherToutesAgences();
     Agence afficherAgenceById(Long id);
     void supprimerAgence(Long id);
-
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
+
+    // ===== Atelier Keywords =====
+    List<Agence> afficherAgencesParVille(String ville);
+    List<Agence> rechercherAgencesNomSeTerminePar(String texte);
 }

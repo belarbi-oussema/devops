@@ -3,10 +3,12 @@ package tn.esprit.autoloc.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.service.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -44,5 +46,11 @@ public class MaintenanceController {
     @DeleteMapping("/supprimerMaintenance/{idMaintenance}")
     public void supprimerMaintenance(@PathVariable Long idMaintenance) {
         maintenanceService.supprimerMaintenance(idMaintenance);
+    }
+
+    @Operation(summary = "Maintenances dont la fin est entre deux dates", description = "Keyword : Between (format AAAA-MM-JJ)")
+    @GetMapping("/afficherMaintenancesFinEntre/{date1}/{date2}")
+    public List<Maintenance> getMaintenancesFinEntre(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date1, @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date2) {
+        return maintenanceService.afficherMaintenancesFinEntre(date1, date2);
     }
 }

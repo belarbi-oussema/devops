@@ -58,11 +58,24 @@ public class IAgenceServiceImp  implements IAgenceService{
 
     private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
+
     @Scheduled(fixedDelay = 2, timeUnit = TimeUnit.MINUTES)
     public void suivreNombreAgences() {
         List<Agence> agences = agenceRepository.findAll();
         System.out.println("\n=================== Q2 : suivi des agences ===================");
         System.out.println("Nombre total d'agences enregistrées : " + agences.size());
         System.out.println("Date et heure de la vérification : " + LocalDateTime.now().format(FORMAT_DATE));
+    }
+
+    // ===================== Atelier Keywords =====================================
+
+    @Override
+    public List<Agence> afficherAgencesParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> rechercherAgencesNomSeTerminePar(String texte) {
+        return agenceRepository.findByNomEndingWith(texte);
     }
 }

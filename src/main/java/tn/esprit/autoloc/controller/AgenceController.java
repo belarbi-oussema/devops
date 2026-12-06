@@ -49,4 +49,18 @@ public class AgenceController {
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
+
+    // ===================== Atelier Keywords =====================================
+
+    @Operation(summary = "Agences d'une ville", description = "Keyword : findByVille")
+    @GetMapping("/afficherAgencesParVille/{ville}")
+    public List<Agence> getAgencesParVille(@PathVariable String ville) {
+        return agenceService.afficherAgencesParVille(ville);
+    }
+
+    @Operation(summary = "Nom se terminant par un texte", description = "Keyword : EndingWith")
+    @GetMapping("/rechercherAgencesNomSeTerminePar/{texte}")
+    public List<Agence> rechercherNomSeTerminePar(@PathVariable String texte) {
+        return agenceService.rechercherAgencesNomSeTerminePar(texte);
+    }
 }
