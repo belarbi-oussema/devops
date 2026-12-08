@@ -1,0 +1,43 @@
+### ===== Scénario 1 : clients =====
+
+### Test 1 : client avec toutes les informations (attendu : 201)
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+
+{
+  "nom": "Ben Ali",
+  "prenom": "Sami",
+  "email": "sami.benali@mail.com",
+  "telephone": "22123456"
+}
+
+### Test 2 : client sans email ni téléphone (attendu : 201)
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+
+{
+  "nom": "Trabelsi",
+  "prenom": "Amira"
+}
+
+### Test 3 : consulter un client par id (attendu : 200, sans email)
+GET http://localhost:8080/api/clients/1
+
+### Test 3 bis : client inexistant (attendu : 404)
+GET http://localhost:8080/api/clients/9999
+
+### Test 4 : validation, nom manquant (attendu : 400)
+POST http://localhost:8080/api/clients
+Content-Type: application/json
+
+{
+  "prenom": "Sans nom"
+}
+
+### ===== Scénario 2 : réservations =====
+
+### Toutes les réservations (pas d'objets client / vehicule imbriqués)
+GET http://localhost:8080/api/reservations
+
+### Réservations d'un client
+GET http://localhost:8080/api/reservations/client/1

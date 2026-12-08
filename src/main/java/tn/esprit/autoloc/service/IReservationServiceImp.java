@@ -3,6 +3,8 @@ package tn.esprit.autoloc.service;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationResponseDto;
+import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.ReservationRepository;
 
 import java.time.LocalDate;
@@ -12,6 +14,19 @@ import java.util.List;
 @AllArgsConstructor
 public class IReservationServiceImp implements IReservationService {
     private final ReservationRepository reservationRepository;
+    private final ReservationMapper reservationMapper;
+
+    // ===== DTO =====
+
+    @Override
+    public List<ReservationResponseDto> afficherReservationsDto() {
+        return reservationMapper.toResponseDtoList(reservationRepository.findAllWithClientAndVehicule());
+    }
+
+    @Override
+    public List<ReservationResponseDto> afficherReservationsDtoParClient(Long idClient) {
+        return reservationMapper.toResponseDtoList(reservationRepository.findByClientIdWithVehicule(idClient));
+    }
 
     @Override
     public Reservation ajouterReservation(Reservation reservation) {

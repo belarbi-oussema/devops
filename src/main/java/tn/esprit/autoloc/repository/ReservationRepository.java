@@ -20,4 +20,12 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     @Query("SELECT c.nom, COUNT(r) FROM Reservation r JOIN r.client c GROUP BY c.idClient, c.nom")
     List<Object[]> countReservationsByClient();
+
+    // ===== DTO : JOIN FETCH pour charger client et véhicule en une seule requête (évite le N+1) =====
+
+    @Query("SELECT r FROM Reservation r LEFT JOIN FETCH r.client LEFT JOIN FETCH r.vehicule")
+    List<Reservation> findAllWithClientAndVehicule();
+
+    @Query("SELECT r FROM Reservation r LEFT JOIN FETCH r.client c LEFT JOIN FETCH r.vehicule WHERE c.idClient = :idClient")
+    List<Reservation> findByClientIdWithVehicule(@Param("idClient") Long idClient);
 }

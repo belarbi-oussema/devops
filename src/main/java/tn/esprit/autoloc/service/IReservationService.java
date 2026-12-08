@@ -1,11 +1,16 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.dto.ReservationResponseDto;
 
 import java.time.LocalDate;
 import java.util.List;
 
 public interface IReservationService {
+    // ===== DTO =====
+    List<ReservationResponseDto> afficherReservationsDto();
+    List<ReservationResponseDto> afficherReservationsDtoParClient(Long idClient);
+
     Reservation ajouterReservation(Reservation reservation);
     Reservation modifierReservation(Reservation reservation);
     List<Reservation> afficherToutesReservations();
